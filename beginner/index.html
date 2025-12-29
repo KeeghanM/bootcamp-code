@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intro Project Previews</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #222;
+        color: white;
+        text-align: center;
+      }
+      .controls {
+        margin: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 0 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <button id="art-button">Procedural Art</button>
+      <button id="game-button">Simple Game</button>
+    </div>
+
+    <div id="art-div">
+      <canvas id="art"></canvas>
+    </div>
+
+    <div id="game-div" hidden>
+      <canvas id="game"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+    <script src="./previews/procedural-art.js"></script>
+    <script src="./previews/simple-game.js"></script>
+
+    <script>
+      const artDiv = document.getElementById("art-div");
+      const gameDiv = document.getElementById("game-div");
+      const artBtn = document.getElementById("art-button");
+      const gameBtn = document.getElementById("game-button");
+
+      artBtn.addEventListener("click", () => {
+        artDiv.hidden = false;
+        gameDiv.hidden = true;
+      });
+      gameBtn.addEventListener("click", () => {
+        artDiv.hidden = true;
+        gameDiv.hidden = false;
+      });
+    </script>
+  </body>
+</html>
