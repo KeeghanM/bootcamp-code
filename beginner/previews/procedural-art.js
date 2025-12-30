@@ -36,6 +36,8 @@ const artSketch = (p) => {
   };
 
   p.draw = () => {
+    if (path.length > 1000) return;
+
     let currentSpeed = speedSlider.value();
     let stepSize = stepSizeSlider.value();
     let symmetry = symmetrySlider.value();
@@ -55,7 +57,7 @@ const artSketch = (p) => {
     penY = nextY;
     hueValue = (hueValue + 0.5) % 360;
 
-    if (path.length < 1000) path.push({ x: penX, y: penY, h: hueValue });
+    path.push({ x: penX, y: penY, h: hueValue });
 
     p.background(0);
     p.translate(p.width / 2, p.height / 2);
